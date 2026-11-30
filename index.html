@@ -310,14 +310,11 @@
 						<b>Astronomy on Tap: Tucson Space Drafts (March 2026)</b><br>
 						<i>Humanity&rsquo;s Longest Expedition: Are We Alone?</i>
 					</p>
-					<p style="text-align: center;">
-						<iframe src="https://www.youtube.com/embed/l5L11gNanWY?start=94"
-							title="Humanity's Longest Expedition: Are We Alone? (Astronomy on Tap: Tucson Space Drafts)"
-							style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px;"
-							allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-							referrerpolicy="strict-origin-when-cross-origin"
-							allowfullscreen></iframe>
-					</p>
+										<div class="yt-facade" data-id="l5L11gNanWY" data-start="94" title="Humanity's Longest Expedition: Are We Alone?">
+						<img src="https://img.youtube.com/vi/l5L11gNanWY/maxresdefault.jpg" alt="Space Drafts talk video"
+							onload="if(this.naturalWidth<200){this.src='https://img.youtube.com/vi/l5L11gNanWY/hqdefault.jpg';}">
+						<span class="yt-play"></span>
+					</div>
 				</article>
 				<!-- ---------- Writing Samples---------- -->
 								<article id="writingsamples">
@@ -353,19 +350,16 @@
 							<a href="https://bit.ly/4qaWlyD" target="_blank" class="button">Read the report</a>
 						</li>
 					</ul>
-														<p style="text-align: center;">
-						<iframe src="https://www.youtube.com/embed/WBP67zPsPbU?start=1400"
-							title="Achieving the Equitable Classroom Environment (SESE Colloquium presentation)"
-							style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px;"
-							allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-							referrerpolicy="strict-origin-when-cross-origin"
-							allowfullscreen></iframe>
-					</p>
+													<div class="yt-facade" data-id="WBP67zPsPbU" data-start="1400" title="Achieving the Equitable Classroom Environment (SESE Colloquium)">
+						<img src="https://img.youtube.com/vi/WBP67zPsPbU/maxresdefault.jpg" alt="SESE Colloquium presentation video"
+							onload="if(this.naturalWidth<200){this.src='https://img.youtube.com/vi/WBP67zPsPbU/hqdefault.jpg';}">
+						<span class="yt-play"></span>
+					</div>
 				</article>
 
 			
 
-				<!-- ---------- CONTACT ---------- -->
+								<!-- ---------- CONTACT ---------- -->
 				<article id="contact">
 					<h2 class="major">Contact</h2>
 					<p>
@@ -390,15 +384,14 @@
 								<span class="label">Google Scholar</span>
 							</a>
 						</li>
-						<li>
-							
+					</ul>
 				</article>
 
 			</div>
 
 			<!-- ===================== FOOTER ===================== -->
 			<footer id="footer">
-				<p class="copyright">&copy; Searra Foote &middot;
+				<p class="copyright">&copy; Searra Foote &middot; Design: <a href="https://html5up.net" target="_blank">HTML5 UP</a></p>
 			</footer>
 
 		</div>
@@ -412,6 +405,22 @@
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
-		
-		
 
+		<!-- Click-to-play videos: loads the YouTube player only when clicked -->
+		<script>
+			document.querySelectorAll('.yt-facade').forEach(function (el) {
+				el.addEventListener('click', function (e) {
+					e.stopPropagation();
+					var f = document.createElement('iframe');
+					f.src = 'https://www.youtube.com/embed/' + el.dataset.id + '?autoplay=1&start=' + (el.dataset.start || 0);
+					f.title = el.getAttribute('title') || 'Video';
+					f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+					f.allowFullscreen = true;
+					f.style.cssText = 'width:100%; aspect-ratio:16/9; border:0; border-radius:4px; display:block;';
+					el.replaceWith(f);
+				});
+			});
+		</script>
+
+	</body>
+</html>
