@@ -1820,3 +1820,40 @@ button {
 #footer {
     margin-top: 1rem;
 }
+
+/* =================================================
+   RESEARCH CARD: section headings vs. paper titles
+   ================================================= */
+/* "Dissertation Work" and "Previous Works": underlined */
+.research-section {
+    font-size: 1.1rem;
+    letter-spacing: 0.25rem;
+    border-bottom: solid 1px #ffffff;
+    padding-bottom: 0.4rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 3rem 0 1.5rem 0;
+}
+
+/* No extra space above the first section heading */
+#research h2 + .research-section {
+    margin-top: 0;
+}
+
+/* Paper titles: normal capitalization, a bit smaller */
+.paper-title {
+    font-size: 0.95rem;
+    text-transform: none;
+    letter-spacing: 0.03rem;
+    margin-bottom: 0.5rem;
+}
+
+/* A thin line between papers in the same section */
+#research .project-row {
+    margin-bottom: 0;
+    padding-bottom: 0.5rem;
+}
+#research .project-row + .project-row {
+    border-top: solid 1px rgba(255, 255, 255, 0.35);
+    padding-top: 1.5rem;
+}
