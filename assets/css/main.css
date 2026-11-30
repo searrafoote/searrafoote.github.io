@@ -1780,3 +1780,8 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+/* Let the front-page box grow tall enough for the photo and CV link */
+#header .content .inner {
+    max-height: 60rem;
+}
