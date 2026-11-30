@@ -1785,3 +1785,38 @@ button {
 #header .content .inner {
     max-height: 60rem;
 }
+
+/* =================================================
+   FRONT PAGE: fit everything on one screen
+   ================================================= */
+#wrapper {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+#header .content .inner {
+    padding: 1.75rem 2rem;
+}
+
+/* Shorter connector lines between the box and the buttons */
+#header > * {
+    margin-top: 2rem;
+}
+#header > *:before {
+    top: calc(-2rem - 1px);
+    height: calc(2rem + 1px);
+}
+#header > :first-child {
+    margin-top: 0;
+}
+
+/* Less space under the title lines and the CV button */
+#header .content p {
+    margin-bottom: 1rem;
+}
+#header h1 {
+    margin-bottom: 0.75rem;
+}
+#footer {
+    margin-top: 1rem;
+}
