@@ -402,6 +402,34 @@
 				});
 			});
 		</script>
-
+			<!-- Presentations: click a photo to see it larger. Click anywhere or press Esc to close. -->
+		<script>
+			(function () {
+				var overlay = null;
+				function closeZoom() { if (overlay) { overlay.remove(); overlay = null; } }
+				document.querySelectorAll('.gallery figure img').forEach(function (img) {
+					img.addEventListener('click', function (e) {
+						e.stopPropagation();
+						overlay = document.createElement('div');
+						overlay.className = 'photo-zoom';
+						var big = document.createElement('img');
+						big.src = img.src;
+						big.alt = img.alt;
+						overlay.appendChild(big);
+						var cap = img.parentElement.querySelector('figcaption');
+						if (cap) {
+							var p = document.createElement('p');
+							p.textContent = cap.innerText.replace(/\s+/g, ' ');
+							overlay.appendChild(p);
+						}
+						overlay.addEventListener('click', function (ev) { ev.stopPropagation(); closeZoom(); });
+						document.body.appendChild(overlay);
+					});
+				});
+				window.addEventListener('keyup', function (e) {
+					if (e.key === 'Escape' && overlay) { e.stopImmediatePropagation(); closeZoom(); }
+				}, true);
+			})();
+		</script>
 	</body>
 </html>
